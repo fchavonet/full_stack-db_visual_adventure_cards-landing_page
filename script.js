@@ -97,7 +97,7 @@ function updateImages() {
         bezelColor = "silver";
     }
 
-    iphoneBezel.src = "./assets/images/bezel-iphone_18_pro-" + bezelColor + ".png";
+    iphoneBezel.src = "./assets/images/bezel-iphone_18_pro-" + bezelColor + ".webp";
     iphoneScreenshot.src = "./assets/images/screenshot-" + language + "-" + theme + ".webp";
     appStoreLogo.src = "./assets/images/logo-app_store-" + language + "-" + theme + ".svg";
 

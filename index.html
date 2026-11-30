@@ -7,8 +7,15 @@
 
     <title>DBVAC - Manage your Dragon Ball Visual Adventure card collection</title>
     <meta name="description" content="Manage your Dragon Ball Visual Adventure card collection, see which cards you're missing and track your progress, right from your iPhone.">
+
+    <link rel="canonical" href="https://www.dbvac.app/">
+
     <!-- FAVICON -->
-    <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="./assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="./assets/favicon/favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="./assets/favicon/apple-touch-icon.png" sizes="180x180">
+    <link rel="manifest" href="./assets/favicon/site.webmanifest">
 
     <!-- BOOTSTRAP ICONS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -29,7 +36,7 @@
     <header class="mb-12 flex flex-row justify-between items-center">
         <!-- -->
         <a class="flex flex-row justify-center items-center gap-2" href="#">
-            <img class="w-10 h-10" src="./assets/images/logo-dbvac.webp" alt="DBVAC">
+            <img class="w-10 h-10" src="./assets/images/logo-dbvac.webp" width="40" height="40" alt="">
             <span class="font-black text-2xl tracking-tighter">DBVAC</span>
         </a>
 
@@ -43,8 +50,8 @@
 
             <label class="btn btn-circle swap swap-rotate">
                 <input id="theme-toggle" class="theme-controller" type="checkbox" value="black" aria-label="Switch theme">
-                <i class="swap-on bi bi-brightness-high-fill text-[#ff8d28]"></i>
-                <i class="swap-off bi bi-moon-stars-fill text-[#ff8d28]"></i>
+                <i class="swap-on bi bi-brightness-high-fill text-[#ff8d28]" aria-hidden="true"></i>
+                <i class="swap-off bi bi-moon-stars-fill text-[#ff8d28]" aria-hidden="true"></i>
             </label>
         </div>
     </header>
@@ -53,21 +60,21 @@
     <main class="min-h-0 flex flex-1 flex-col md:flex-row justify-evenly items-center gap-4 text-center md:text-left">
         <div class="contents md:order-1 md:min-w-0 md:flex md:flex-1 md:flex-col md:justify-center md:items-start md:gap-4">
             <h1 class="text-sm font-semibold tracking-widest text-[#ff8d28]">Dragon Ball Visual Adventure Cards</h1>
-            <h2 class="max-w-xs text-4xl font-bold tracking-tighter" data-i18n="heading2">Manage your card collection on your iPhone.</h2>
-            <p class="mb-6 text-sm text-[#6c6c70]" data-i18n="tagline">See which cards you're missing and track your progress...</p>
+            <h2 class="max-w-xs text-4xl font-bold tracking-tighter" data-i18n="heading2">Manage your card collection right from your iPhone.</h2>
+            <p class="mb-6 text-sm text-[#6c6c70] " data-i18n="tagline">See which cards you're missing, record each card's condition, save your favorites, and track your progress...</p>
 
             <div class="order-3 mt-6 flex flex-col justify-center items-center gap-2">
                 <a class="relative w-fit rounded-xl aura aura-md aura-rainbow" href="" target="_blank">
-                    <img id="app-store-logo" class="min-h-14" src="./assets/images/logo-app_store-en-light.svg" alt="Download on the App Store">
+                    <img id="app-store-logo" class="block h-14 w-auto" src="./assets/images/logo-app_store-en-light.svg" width="120" height="40" alt="Download on the App Store">
                 </a>
 
                 <div id="app-store-rating" class="flex justify-center items-center gap-2 text-sm text-[#6c6c70]">
                     <span class="flex gap-1 text-[#ff8d28]">
-                        <i class="bi bi-star"></i>
-                        <i class="bi bi-star"></i>
-                        <i class="bi bi-star"></i>
-                        <i class="bi bi-star"></i>
-                        <i class="bi bi-star"></i>
+                        <i class="bi bi-star" aria-hidden="true"></i>
+                        <i class="bi bi-star" aria-hidden="true"></i>
+                        <i class="bi bi-star" aria-hidden="true"></i>
+                        <i class="bi bi-star" aria-hidden="true"></i>
+                        <i class="bi bi-star" aria-hidden="true"></i>
                     </span>
 
                     <span data-i18n="ratingsEmpty">No ratings yet</span>
@@ -76,8 +83,8 @@
         </div>
 
         <div id="iphone-mockup" class="order-2 relative flex-none md:flex-1 min-w-0 min-h-0 w-full self-stretch drop-shadow-2xl">
-            <img id="iphone-screenshot" class="block inset-0 w-full h-auto md:h-full object-contain md:object-right" src="./assets/images/screenshot-en-light.webp" alt="DBVAC app preview">
-            <img id="iphone-bezel" class="absolute inset-0 w-full h-full object-contain md:object-right" src="./assets/images/bezel-iphone_18_pro-black.png" alt="">
+            <img id="iphone-screenshot" class="block inset-0 w-full h-auto md:h-full object-contain md:object-right" src="./assets/images/screenshot-en-light.webp" width="1350" height="2760" alt="DBVAC app preview">
+            <img id="iphone-bezel" class="absolute inset-0 w-full h-full object-contain md:object-right" src="./assets/images/bezel-iphone_18_pro-black.webp" width="1350" height="2760" alt="">
         </div>
     </main>
 
@@ -103,7 +110,7 @@
     </footer>
 
     <!-- PRIVACY MODAL -->
-    <dialog id="privacy-modal" class="modal">
+    <dialog id="privacy-modal" class="modal" aria-labelledby="privacy-title">
         <div class="modal-box w-[calc(100%-2rem)] max-h-[calc(100dvh-2rem)] m-4 rounded-2xl">
             <!-- Header -->
             <header class="flex justify-between items-center gap-4">
@@ -129,7 +136,7 @@
     </dialog>
 
     <!-- SUPPORT MODAL -->
-    <dialog id="support-modal" class="modal">
+    <dialog id="support-modal" class="modal" aria-labelledby="support-title">
         <div class="modal-box w-[calc(100%-2rem)] max-h-[calc(100dvh-2rem)] m-4 rounded-2xl">
             <!-- Header -->
             <header class="flex justify-between items-center gap-4">

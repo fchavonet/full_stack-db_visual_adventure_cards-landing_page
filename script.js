@@ -119,6 +119,29 @@ updateImages();
 * OPEN MODAL BEHAVIOR *
 **********************/
 
+async function openModalFromHash() {
+    const match = window.location.hash.match(/^#(privacy|support)(?:-(fr|en))?$/);
+
+    if (!match) {
+        return;
+    }
+
+    const name = match[1];
+    const language = match[2];
+
+    if (language) {
+        setLanguage(language);
+    }
+
+    const currentModal = document.querySelector("dialog[open]");
+
+    if (currentModal && currentModal.id !== name + "-modal") {
+        currentModal.close();
+    }
+
+    await openMarkdownModal(name);
+}
+
 async function openMarkdownModal(name) {
     const modal = document.getElementById(name + "-modal");
     const content = document.getElementById(name + "-content");
@@ -126,7 +149,14 @@ async function openMarkdownModal(name) {
     const errorMessage = "Failed to load " + name + " content.";
 
     content.textContent = "Loading...";
-    modal.showModal();
+
+    if (!modal.open) {
+        modal.showModal();
+    }
+
+    document.getElementById(name + "-title").focus({
+        preventScroll: true
+    });
 
     try {
         const response = await fetch("./docs/" + name + "-" + language + ".md");
@@ -137,6 +167,10 @@ async function openMarkdownModal(name) {
 
         const markdown = await response.text();
 
+        if (language !== document.documentElement.lang) {
+            return;
+        }
+
         content.innerHTML = DOMPurify.sanitize(marked.parse(markdown));
 
         content.querySelectorAll("a[href]").forEach(link => {
@@ -146,10 +180,21 @@ async function openMarkdownModal(name) {
             }
         });
     } catch (error) {
-        content.textContent = errorMessage;
+        if (language === document.documentElement.lang) {
+            content.textContent = errorMessage;
+        }
+
         console.error(error);
     }
 }
+
+window.addEventListener("hashchange", () => {
+    if (languageToggle.disabled) {
+        return;
+    }
+
+    openModalFromHash().catch(console.error);
+});
 
 
 /**************************

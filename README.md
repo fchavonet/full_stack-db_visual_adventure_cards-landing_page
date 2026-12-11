@@ -94,8 +94,6 @@ You can also test the project online by clicking [here](https://www.dbvac.app).
 
 ## What's Next?
 
-- Add the App Store link once the application is published.
-- Display the application's average rating and number of ratings from the App Store.
 - Replace the static app screenshots with a short demonstration video.
 
 ## Thanks

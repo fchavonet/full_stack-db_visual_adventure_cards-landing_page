@@ -1,10 +1,11 @@
-name: Deploy site and update ratings
+name: deploy-site-and-update-ratings
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "15 5 * * *"
+      timezone: "Europe/Paris"
   workflow_dispatch:
 
 permissions:
@@ -36,7 +37,7 @@ jobs:
           package-manager-cache: false
 
       - name: Collect worldwide ratings
-        run: node scripts/app_store_ratings.mjs
+        run: node app_store_ratings.mjs
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

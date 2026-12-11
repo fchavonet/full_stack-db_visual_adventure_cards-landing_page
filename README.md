@@ -25,14 +25,16 @@ This project is the landing page for DBVAC (Dragon Ball Visual Adventure Cards),
 
 ## File Description
 
-| **FILE**     | **DESCRIPTION**                                                         |
-| :----------: | ----------------------------------------------------------------------- |
-| `assets`     | Contains the resources required for the repository.                     |
-| `docs`       | Privacy and support documents in English and French.                    |
-| `index.html` | Main page structure, responsive layout and modal containers.            |
-| `script.js`  | Language switching, image updates, Markdown loading and copyright year. |
-| `CNAME`      | Defines the custom domain name for the website.                         |
-| `README.md`  | The README file you are currently reading 😉.                           |
+| **FILE**                | **DESCRIPTION**                                                           |
+| :---------------------: | ------------------------------------------------------------------------- |
+| `assets`                | Contains the resources required for the repository.                       |
+| `docs`                  | Privacy and support documents in English and French.                      |
+| `index.html`            | Main page structure, responsive layout and modal containers.              |
+| `script.js`             | Language switching, image updates, Markdown loading and copyright year.   |
+| `app_store_ratings.mjs` | Collects worldwide App Store ratings and generates `assets/ratings.json`. |
+| `CNAME`                 | Defines the custom domain name for the website.                           |
+| `.github`               | GitHub configuration files (workflows, templates...).                     |
+| `README.md`             | The README file you are currently reading 😉.                             |
 
 ## Installation & Usage
 

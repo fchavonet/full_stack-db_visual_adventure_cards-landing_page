@@ -25,11 +25,7 @@ async function loadTranslations() {
 
   languageToggle.disabled = false;
 
-  const modalName = window.location.hash.slice(1);
-
-  if (modalName === "privacy" || modalName === "support") {
-    await openMarkdownModal(modalName);
-  }
+  await openModalFromHash();
 }
 
 function setLanguage(language) {
